@@ -59,6 +59,12 @@ func TestParsePushTable(t *testing.T) {
 		{"Freedom SuperApp", "Снятие в банкомате", "-5 000 ₸", want{"freedom", "cash", -1, "KZT", 500000, "Снятие наличных"}},
 		{"Freedom SuperApp", "Выдача наличных", "−10 000 ₸", want{"freedom", "cash", -1, "KZT", 1000000, "Снятие наличных"}},
 
+		// Forte (ForteApp): the owner's sample pushes of the card *9121 (the mask and the balance are never kept).
+		{"ForteApp", "Покупка", "-1 890.00 ₸\nYANDEX.GO\nКарта *9121\nОстаток: 1 110.00 ₸", want{"forte", "purchase", -1, "KZT", 189000, "YANDEX.GO"}},
+		{"ForteApp", "Поступление", "+3 000.00 ₸\nКарта *9121\nОстаток: 4 110.00 ₸", want{"forte", "transfer-in", +1, "KZT", 300000, "Пополнение"}},
+		{"ForteApp", "Покупка", "Покупка: -1 890.00 ₸ / YANDEX.GO / Карта *9121 / Остаток: 1 110.00 ₸", want{"forte", "purchase", -1, "KZT", 189000, "YANDEX.GO"}},
+		{"ForteApp", "Поступление", "Поступление: +3 000.00 ₸ / Карта *9121 / Остаток: 4 110.00 ₸", want{"forte", "transfer-in", +1, "KZT", 300000, "Пополнение"}},
+
 		// Halyk (Homebank): no samples — one-line forms like its old SMS.
 		{"Homebank", "Halyk Bank", "Покупка 5 000,00 KZT MAGNUM ALMATY. Доступно 1 000,00 KZT. Карта *1234", want{"halyk", "purchase", -1, "KZT", 500000, "MAGNUM ALMATY"}},
 		{"Homebank", "Halyk Bank", "Оплата 3 400 KZT Beeline. Доступно 10 KZT", want{"halyk", "purchase", -1, "KZT", 340000, "Beeline"}},

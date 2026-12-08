@@ -35,7 +35,7 @@ import type { PersonId } from '@/types/finance'
  * отметки без суммы нет. В план месяца ведёт только последний приход месяца — после недели ещё нечего откладывать.
  */
 /** Банки пушей (Р-23) — названием; `card` (не узнан) — без имени. */
-export const BANK_NAMES: Record<string, string> = { kaspi: 'Kaspi', freedom: 'Freedom', halyk: 'Halyk' }
+export const BANK_NAMES: Record<string, string> = { kaspi: 'Kaspi', freedom: 'Freedom', halyk: 'Halyk', forte: 'Forte' }
 
 /**
  * Откуда сумма листа отметки, когда она пришла пушем (`/ux` Б2, вопрос 4, владелец 2026-10-19): «Пришло в Kaspi · 16

@@ -48,7 +48,7 @@ type Metrics struct {
 
 // PushStats is one bank's pushes over the last 7 and 30 Almaty days (today included).
 type PushStats struct {
-	Bank   string     `json:"bank"` // kaspi | freedom | halyk | unknown
+	Bank   string     `json:"bank"` // kaspi | freedom | halyk | forte | unknown
 	Days7  PushCounts `json:"d7"`
 	Days30 PushCounts `json:"d30"`
 }

@@ -287,7 +287,7 @@ func tokenEnd(text string, start, end int) int {
 	}
 }
 
-// BankOfCard maps the Wallet card name to a bank: Kaspi, Freedom, Halyk, otherwise "card".
+// BankOfCard maps the Wallet card name to a bank: Kaspi, Freedom, Halyk, Forte, otherwise "card".
 func BankOfCard(card string) string {
 	c := strings.ToLower(card)
 	switch {
@@ -297,6 +297,8 @@ func BankOfCard(card string) string {
 		return "freedom"
 	case strings.Contains(c, "halyk") || strings.Contains(c, "халык") || strings.Contains(c, "народный"):
 		return "halyk"
+	case strings.Contains(c, "forte") || strings.Contains(c, "форте"):
+		return "forte"
 	}
 	return "card"
 }
