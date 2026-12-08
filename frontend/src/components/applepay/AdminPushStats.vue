@@ -12,7 +12,7 @@ import Hint from '@/components/kit/Hint.vue'
  */
 const props = defineProps<{ stats: PushStats[] }>()
 
-const BANKS: Record<string, string> = { kaspi: 'Kaspi', freedom: 'Freedom', halyk: 'Halyk', unknown: 'Другой' }
+const BANKS: Record<string, string> = { kaspi: 'Kaspi', freedom: 'Freedom', halyk: 'Halyk', forte: 'Forte', unknown: 'Другой' }
 const sum = (key: 'd7' | 'd30') =>
   props.stats.reduce<PushCounts>((t, s) => ({ parsed: t.parsed + s[key].parsed, ignored: t.ignored + s[key].ignored, unknown: t.unknown + s[key].unknown }), {
     parsed: 0,

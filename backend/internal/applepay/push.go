@@ -37,7 +37,7 @@ const (
 // positive; Sign says the direction (−1 money out, +1 money in). Currency Unsupported — a
 // currency the app does not keep (the result is then ignore).
 type PushOp struct {
-	Bank     string // kaspi | freedom | halyk | card (not recognised)
+	Bank     string // kaspi | freedom | halyk | forte | card (not recognised)
 	Kind     string // purchase | transfer-out | transfer-in | income | cash
 	Sign     int
 	Currency string
@@ -118,12 +118,12 @@ var (
 	prepositionAtStart = regexp.MustCompile(`(?i)^(?:в|во|у|на|от|для|с|со|at|in|from|to|получатель:?|отправитель:?)\s+`)
 	// bankWords: the bank and its products inside a detail line.
 	bankWords = regexp.MustCompile(`(?i)` + wordStart + `(?:kaspi(?:\.kz)?(?:\s*(?:gold|red|qr|pay|депозит|bank|банк))?|` +
-		`freedom(?:\s*(?:bank|finance|superapp))?|supercard|halyk(?:\s*bank)?|homebank|народный банк|каспи|фридом|халык)`)
+		`freedom(?:\s*(?:bank|finance|superapp))?|supercard|halyk(?:\s*bank)?|homebank|народный банк|forte(?:\s*(?:bank|app|банк))?|форте(?:\s*банк)?|каспи|фридом|халык)`)
 	// aboutCard: a detail about the card or account the money went from or to ("карты другого
 	// банка" after the preposition) — not the merchant.
 	aboutCard = regexp.MustCompile(`(?i)^(?:карт|счет|счёт|депозит)`)
 	// notAName: details of a transfer that are about cards and accounts, not a person.
-	notAName = words(`карт|банк|счет|счёт|депозит|свой|своей|своего|собствен|клиент|kaspi|freedom|halyk|card|account`)
+	notAName = words(`карт|банк|счет|счёт|депозит|свой|своей|своего|собствен|клиент|kaspi|freedom|halyk|forte|card|account`)
 	digitRe  = regexp.MustCompile(`\d`)
 )
 
@@ -140,7 +140,7 @@ var placeholders = map[string]string{
 // a transfer between own banks names no person on either side (Р-8, AP-10).
 func Placeholder(kind string) string { return placeholders[kind] }
 
-// PushBank names the bank of a push: by the app first (Kaspi.kz, Freedom, Halyk / Homebank),
+// PushBank names the bank of a push: by the app first (Kaspi.kz, Freedom, Halyk / Homebank, ForteApp),
 // then by the title and the text; "card" when none names one.
 func PushBank(app, title, body string) string {
 	for _, s := range []string{app, title, body} {
