@@ -24,6 +24,7 @@
   `dpl_JCbkCXM1js2HyMuhZdQYjkWW7ABJ` (Блок 4 «Хвостов»), `dpl_ECwuRY64tQzAvP5oUnqu2DBPaush` (Блок 3 + доки), `dpl_95u5k2pispc2RSmavEeyuxg6v7LL` (Блок 3), `dpl_6457kBLaAaSmWmGpxuN5kATH6u91` (Блок 2 + доки), `dpl_962mKtZYgd6A62PwT21XJmaMBE6g` (Блок 2), `dpl_3jf6GrUEg273Hmtg8C2Sxh51NanG` (Блок 1 + доки), `dpl_2Kh5kgUAWE2iC4RgLCR847Gvye2L` (Блок 1 «Хвостов»), `dpl_EqCkVpa2dGRNceK7b1LpgS8xMiJx` (Блок 5 «Фидбека» + доки),
   `dpl_FzEAgExD1VN2iQqmDYRDoq4kbsB6` (Блок 5), `dpl_E6hHoP94a6W6LaYaHhDSryzQtSZj` (Блок 4б), `dpl_HrrPdXzhQmn15bT4f7y5XqrNQNM8` (FB-22), `dpl_4d5sGsdohGvddAvci7HEJeKTFe8G` (Блок 3), `dpl_7p25nczX3JAgS2fvREazhjC2Xvzi` (Блоки 1–2), `dpl_3m76gC8eApxRDtdpgDJ7B51muteM` (FB-13), `dpl_6biorhMaPXgaXVqpTXxhWfWhAjTF` (ручная трата).
   Миграций нет.
+- **Задача PI-01 (2026-12-19, режим S):** отказы банка из пушей — в базу (`app.push_inbox`), чтобы внешний ассистент их видел; файл `memory/backlog/PI-01-push-declines.md`; до начала — решение владельца про сырой текст (Р-11). Делает Instinct.
 - **Следующее (2026-10-27):** **«Figma» Блок 6 «Маленькая пачка» дописан** (составитель, Р-11; «давай» владельца 2026-10-27):
   `memory/backlog/Figma/block-6-small/`, **M**, `/ux` после критика; FG-28 — итоги разделов второго своего телефона только по свежей
   копии (FG-Х8), FG-29 — окно свежести от сигнала документа (FG-Х9), FG-30 — шапка цели без имени, кнопки шапки «белый 60 %»
